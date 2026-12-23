@@ -19,6 +19,6 @@
   ],
   "commentLabelColor": "#24665d",
   "primerCSS": "<link href='https://cdnjs.cloudflare.com/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet'>",
-  "allHead": "<link rel=\"stylesheet\" href=\"/journal.css?v=3\"><script src=\"/journal.js?v=3\" defer></script>",
+  "allHead": "<link rel=\"stylesheet\" href=\"/journal.css?v=4\"><script src=\"/journal.js?v=4\" defer></script><script src=\"/views.js?v=4\" defer></script>",
   "onePageListNum": 5
 }
