@@ -10,27 +10,63 @@
   }
 
   const format = new Intl.NumberFormat('zh-CN');
-  async function showCount(label, id, record = false) {
-    // Do not retry an uncertain hit: it may already have been recorded.
+  const valid = value => Number.isSafeInteger(value) && value >= 0;
+  async function request(url, wait, missingIsZero = false) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 9000);
+    const timeout = setTimeout(() => controller.abort(), wait);
     try {
-      const action = record ? 'hit' : 'get';
-      const response = await fetch('https://abacus.jasoncameron.dev/' + action + '/' + site + '/post-' + id, {
+      const response = await fetch(url, {
         cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
         redirect: 'error', signal: controller.signal
       });
       const data = await response.json();
-      const missing = !record && response.status === 404 && data.error === 'Key not found';
-      const value = missing ? 0 : data.value;
-      if ((!response.ok && !missing) || !Number.isSafeInteger(value) || value < 0) throw new Error('Invalid view count');
-      label.textContent = format.format(value) + ' 次浏览';
-      label.title = '累计页面浏览次数 · Abacus';
+      if (missingIsZero && response.status === 404 && data.error === 'Key not found') return { value: 0 };
+      if (response.ok) return data;
     } catch {
-      label.textContent = '浏览量暂不可用';
-      label.title = '计数服务暂时没有响应';
+      // An unavailable service is not a zero reading.
     } finally {
       clearTimeout(timeout);
+    }
+    return null;
+  }
+
+  // Read one snapshot for the whole page. Pages also holds the last deployed copy
+  // for visitors who cannot reach GitHub's raw file host.
+  const branch = 'https://raw.githubusercontent.com/duhaitao784-cmyk/' + site + '/view-backups/views.json';
+  let snapshot;
+  async function loadSnapshot() {
+    for (const url of [branch, '/view-backup.json']) {
+      const data = await request(url, 3500);
+      if (data?.site === site && [1, 2].includes(data.schema) && data.posts &&
+          typeof data.posts === 'object' && !Array.isArray(data.posts)) return data.posts;
+    }
+    return null;
+  }
+
+  async function showCount(label, id, record = false) {
+    // A failed hit may have been recorded. Never retry it or use it for checks.
+    const key = 'post-' + id;
+    const action = record ? 'hit' : 'get';
+    const [live, posts] = await Promise.all([
+      request('https://abacus.jasoncameron.dev/' + action + '/' + site + '/' + key, 9000, !record),
+      snapshot ??= loadSnapshot()
+    ]);
+    const saved = posts?.[key];
+    const base = saved?.offset ?? 0;
+    const floor = saved?.views;
+    const hasBackup = valid(floor) && valid(base) && base <= floor;
+    const total = valid(live?.value) && valid(base) ? base + live.value : null;
+    // Only the serialized backup job can advance the base. Until it confirms
+    // a decrease, keep the saved total visible without inventing a reset.
+    if (!posts || (floor !== undefined && !hasBackup) || (!hasBackup && !valid(total))) {
+      label.textContent = '浏览量暂不可用';
+      label.title = '暂时无法核对累计浏览量';
+    } else if (!valid(total) || total < floor) {
+      label.textContent = format.format(floor) + ' 次浏览';
+      label.title = '上次备份的累计浏览量 · GitHub';
+    } else {
+      label.textContent = format.format(total) + ' 次浏览';
+      label.title = hasBackup ? '累计浏览量 · 已核对 GitHub 备份' : '累计浏览量 · Abacus';
     }
   }
 
@@ -106,9 +142,11 @@
   // Refresh visible totals after returning from an article via Back.
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
+    snapshot = undefined;
     for (const label of rows.keys()) {
       const box = label.getBoundingClientRect();
       if (box.height && box.top < innerHeight && box.bottom > 0) enqueue(label);
     }
   });
 })();
+
