@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{# Both incremental and full builds pass the complete collection in blogBase.
+   Sort by publication time here so a pinned issue cannot displace a recent post. #}
+{% set first = blogBase['prevUrl'] == 'disabled' %}
+{% macro link(url, name, icon, id='') -%}
+<a href="{{ url|e }}" title="{{ name|e }}" aria-label="{{ name|e }}" class="btn btn-invisible circle"{% if id %} id="{{ id }}"{% endif %}>
+    <svg class="octicon" width="16" height="16" aria-hidden="true"><path d="{{ IconList[icon]|e }}" fill-rule="evenodd"></path></svg>
+</a>
+{%- endmacro %}
+
+{% block head %}
+<title>{{ blogBase['title']|e }}</title>
+<meta name="description" content="{{ blogBase['subTitle']|e }}">
+<meta property="og:title" content="{{ blogBase['title']|e }}">
+<meta property="og:description" content="{{ blogBase['subTitle']|e }}">
+<meta property="og:type" content="blog">
+<meta property="og:url" content="{{ blogBase['homeUrl']|e }}">
+<meta property="og:image" content="{{ blogBase['ogImage']|e }}">
+{% if not first %}
+<meta http-equiv="refresh" content="0;url=archive.html">
+<link rel="canonical" href="{{ blogBase['homeUrl']|e }}/archive.html">
+{% endif %}
+{% endblock %}
+
+{% block header %}
+<h1><img src="{{ blogBase['avatarUrl']|e }}" class="avatar circle" id="avatarImg" alt=""><a class="blogTitle" href="./">{{ blogBase['displayTitle']|e }}</a></h1>
+<div class="title-right">
+    {{ link('tag.html', i18n['Search'], 'search', 'buttonSearch') }}
+    {% for title, url in blogBase['exlink'].items() %}
+        {{ link(url, title, title) }}
+    {% endfor %}
+    {% for page in blogBase['singeListJson'].values() %}
+        {{ link(page['postUrl'], page['postTitle'], page['labels'][0]) }}
+    {% endfor %}
+    {{ link('rss.xml', 'RSS', 'rss', 'buttonRSS') }}
+    <button type="button" class="btn btn-invisible circle" title="{{ i18n['switchTheme'] }}" aria-label="{{ i18n['switchTheme'] }}" onclick="modeSwitch()">
+        <svg class="octicon" width="16" height="16" aria-hidden="true"><path id="themeSwitch" fill-rule="evenodd"></path></svg>
+    </button>
+</div>
+{% endblock %}
+
+{% block content %}
+{% if first %}
+<div>{{ blogBase['subTitle']|e }}</div>
+{% set recent = blogBase['postListJson'].values()|sort(attribute='createdAt', reverse=true) %}
+<nav class="SideNav recent" aria-label="近期文章">
+    {% for post in recent[:blogBase['onePageListNum']] %}
+    <article class="home-entry">
+        <h2><a class="SideNav-item" href="{{ post['postUrl']|e }}"><span class="listTitle">{{ post['postTitle']|e }}</span></a></h2>
+        <div class="listLabels">
+            {% for label in post['labels'] %}
+            <span class="Label"><a href="tag.html#{{ label|urlencode }}">{{ label|e }}</a></span>
+            {% endfor %}
+            <time class="Label LabelTime" datetime="{{ post['createdDate'] }}">{{ post['createdDate'] }}</time>
+        </div>
+    </article>
+    {% endfor %}
+</nav>
+{% endif %}
+<a href="archive.html" class="archive-link">查看全部文章 <span aria-hidden="true">→</span></a>
+{% endblock %}
