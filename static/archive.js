@@ -1,22 +1,5 @@
 (() => {
   const version = new URL(document.currentScript.src).searchParams.get('v');
-  const root = document.documentElement;
-  const icon = document.getElementById('mode-icon');
-  const paths = {
-    light: icon.getAttribute('d'),
-    dark: 'M20.5 14.1A9 9 0 0 1 9.9 3.5 9 9 0 1 0 20.5 14.1Z',
-    auto: 'M3 11a9 9 0 0 1 16-5l2 3m0-5v5h-5M21 13a9 9 0 0 1-16 5l-2-3m0 5v-5h5'
-  };
-  function setMode(mode) {
-    root.dataset.colorMode = mode;
-    icon.setAttribute('d', paths[mode]);
-  }
-  setMode(root.dataset.colorMode);
-  document.getElementById('archive-theme').addEventListener('click', () => {
-    const mode = root.dataset.colorMode;
-    setMode(mode === 'light' ? 'dark' : mode === 'dark' ? 'auto' : 'light');
-    try { localStorage.setItem('meek_theme', root.dataset.colorMode); } catch {}
-  });
   document.getElementById('archive-copyright').textContent = new Date().getFullYear();
 
   // Gmeek already uses the blog's configured time zone and puts newer posts
