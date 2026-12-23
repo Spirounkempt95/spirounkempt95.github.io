@@ -67,6 +67,18 @@ jobs:
           git push || echo "nothing to push"
           sleep 3
           
+      - name: Include a fallback copy of the public view totals
+        shell: bash
+        run: |
+          snapshot="$RUNNER_TEMP/view-backup.json"
+          if git fetch --depth=1 origin refs/heads/view-backups &&
+             git show FETCH_HEAD:views.json > "$snapshot" &&
+             jq -e '.site == "duhaitao784-cmyk.github.io" and (.schema == 1 or .schema == 2) and (.posts | type == "object")' "$snapshot" > /dev/null; then
+            cp "$snapshot" docs/view-backup.json
+          else
+            echo "::warning::Snapshot unavailable. Using the live backup branch only."
+          fi
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
@@ -89,3 +101,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+

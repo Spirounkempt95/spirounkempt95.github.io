@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/backup-views.yml'
       - 'scripts/backup_views.py'
+      - 'scripts/test_backup_views.py'
 
 permissions:
   contents: write
@@ -24,6 +25,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test view recovery offline
+        if: github.event_name == 'push'
+        run: python3 -B -m unittest discover -s scripts -p 'test_backup_views.py' -v
       - name: Read counters and save a snapshot on the dedicated branch
         shell: bash
         run: |
@@ -46,3 +50,4 @@ jobs:
                 commit -m "Snapshot article views $(date -u +'%Y-%m-%d %H:%M UTC')"
             git push origin HEAD:refs/heads/view-backups
           fi
+
