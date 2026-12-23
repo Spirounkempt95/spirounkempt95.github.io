@@ -1,4 +1,5 @@
 (() => {
+  const version = new URL(document.currentScript.src).searchParams.get('v');
   const root = document.documentElement;
   const icon = document.getElementById('mode-icon');
   const paths = {
@@ -49,7 +50,7 @@
         list = add(section, 'ul');
       }
       const link = add(add(list, 'li'), 'a', '', 'archive-item');
-      link.href = post.postUrl + '?v=3';
+      link.href = post.postUrl + (version ? '?v=' + encodeURIComponent(version) : '');
       add(link, 'time', date.slice(5)).dateTime = date;
       add(link, 'span', post.postTitle, 'archive-name');
     }

@@ -448,3 +448,28 @@ body.archive-page, .archive-page * { box-sizing: border-box; }
 .archive-item:hover { text-decoration: none; }
 .archive-item time { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
 .archive-name { font-size: clamp(16px, 2.2vw, 18px); line-height: 1.65; overflow-wrap: anywhere; }
+
+/* Quiet, shared view totals on posts and listings. */
+.view-count {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 16px;
+  align-items: baseline;
+  margin: 0 0 1.25em;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.post-meta .view-count { font-size: 14px; }
+.archive-item { grid-template-columns: max-content minmax(0, 1fr) max-content; }
+.archive-item .view-count { text-align: right; }
+@media (max-width: 650px) {
+  .archive-item { grid-template-columns: max-content minmax(0, 1fr); row-gap: 2px; }
+  .archive-item .view-count { grid-column: 2; text-align: left; }
+}
