@@ -1,0 +1,48 @@
+name: Back up article views
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 19 * * *'  # 03:17 Asia/Shanghai, after the Gmeek rebuild
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/backup-views.yml'
+      - 'scripts/backup_views.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: article-view-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    if: github.ref == 'refs/heads/main' && github.repository == 'duhaitao784-cmyk/duhaitao784-cmyk.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read counters and save a snapshot on the dedicated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp scripts/backup_views.py docs/postList.json "$RUNNER_TEMP/"
+          remote=$(git ls-remote --heads origin refs/heads/view-backups)
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 origin refs/heads/view-backups
+            git switch -c view-backups FETCH_HEAD
+            test -s views.json
+          else
+            git switch --orphan view-backups
+          fi
+
+          python3 "$RUNNER_TEMP/backup_views.py" "$RUNNER_TEMP/postList.json"
+          git add -- views.json README.md
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" \
+                -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit -m "Snapshot article views $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push origin HEAD:refs/heads/view-backups
+          fi
