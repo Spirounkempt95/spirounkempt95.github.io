@@ -5,18 +5,19 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link href='https://cdnjs.cloudflare.com/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet'>
-    <link rel="stylesheet" href="/journal.css?v=2"><script src="/journal.js?v=2" defer></script>
+    <link rel="stylesheet" href="/journal.css?v=3"><script src="/journal.js?v=3" defer></script>
     <link rel="icon" href="https://avatars.githubusercontent.com/u/370640980?v=4"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
+<title>Haitao&#39;s Blog</title>
 <meta name="description" content="记录科研、技术与生活。">
-<meta property="og:title" content="Haitao's Blog">
+<meta property="og:title" content="Haitao&#39;s Blog">
 <meta property="og:description" content="记录科研、技术与生活。">
 <meta property="og:type" content="blog">
 <meta property="og:url" content="https://duhaitao784-cmyk.github.io">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/370640980?v=4">
-<title>Haitao's Blog</title>
+
 
 </head>
 <style>
@@ -26,88 +27,57 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 
 </style>
 
-<style>
-.avatar {transition: 0.8s;width:64px;height:64px;object-fit: cover;}
-.avatar:hover{transform: scale(1.15) rotate(360deg);}
-#header h1 a{color:inherit;text-decoration:none;vertical-align: bottom;font-size:40px;font-family:Monaco;margin-left:8px;}
-.title-right{display:flex;margin:auto 0 0 auto;}
-.title-right button{margin-right:8px;padding:16px;}
-.title-right .circle{padding: 14px 16px;}
-
-.SideNav{min-width: 360px;}
-.SideNav-icon{margin-right: 16px}
-.SideNav-item .Label{color: #fff;margin-left:4px;}
-.d-flex{min-width:0;}
-.listTitle{overflow:hidden;white-space:nowrap;text-overflow: ellipsis;max-width: 100%;}
-.listLabels{white-space:nowrap;display:flex;}
-.listLabels object{max-height:16px;max-width:24px;}
-
-@media (max-width: 600px) {
-    body {padding: 8px;}
-    .avatar {width:40px;height:40px;}
-    .blogTitle{display:none;}
-    #buttonRSS{display:none;}
-    .LabelTime{display:none;}
-}
-</style>
-
-
 
 <body>
     <div id="header">
-<h1>
-    <img src="https://avatars.githubusercontent.com/u/370640980?v=4" class="avatar circle" id="avatarImg" alt="avatar"><a class="blogTitle">Haitao's Blog</a></h1>
+<h1><img src="https://avatars.githubusercontent.com/u/370640980?v=4" class="avatar circle" id="avatarImg" alt=""><a class="blogTitle" href="./">Haitao&#39;s Blog</a></h1>
 <div class="title-right">
-    <a href="https://duhaitao784-cmyk.github.io/tag.html" id="buttonSearch" class="btn btn-invisible circle" title="搜索">
-        <svg class="octicon" width="16" height="16" >
-            <path id="pathSearch" fill-rule="evenodd"></path>
-        </svg>
-    </a>
+    <a href="tag.html" title="搜索" aria-label="搜索" class="btn btn-invisible circle" id="buttonSearch">
+    <svg class="octicon" width="16" height="16" aria-hidden="true"><path d="M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z" fill-rule="evenodd"></path></svg>
+</a>
     
-    <a href="https://duhaitao784-cmyk.github.io/about.html" class="btn btn-invisible circle" title="关于我">
-        <svg class="octicon" width="16" height="16" >
-            <path id="关于我" fill-rule="evenodd"></path>
-        </svg>
-    </a>
-    <a href="https://duhaitao784-cmyk.github.io/rss.xml" target="_blank" id="buttonRSS" class="btn btn-invisible circle" title="RSS">
-        <svg class="octicon" width="16" height="16" >
-            <path id="pathRSS" fill-rule="evenodd"></path>
-        </svg>
-    </a>
-    <a class="btn btn-invisible circle" onclick="modeSwitch()" title="切换主题">
-        <svg class="octicon" width="16" height="16" >
-            <path id="themeSwitch" fill-rule="evenodd"></path>
-        </svg>
-    </a>
+    
+        <a href="about.html" title="关于我" aria-label="关于我" class="btn btn-invisible circle">
+    <svg class="octicon" width="16" height="16" aria-hidden="true"><path d="M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z" fill-rule="evenodd"></path></svg>
+</a>
+    
+    <a href="rss.xml" title="RSS" aria-label="RSS" class="btn btn-invisible circle" id="buttonRSS">
+    <svg class="octicon" width="16" height="16" aria-hidden="true"><path d="M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798ZM2.84 7.05h-.002a7.002 7.002 0 0 1 6.113 6.111.75.75 0 0 1-1.49.178 5.503 5.503 0 0 0-4.8-4.8.75.75 0 0 1 .179-1.489ZM2 13a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z" fill-rule="evenodd"></path></svg>
+</a>
+    <button type="button" class="btn btn-invisible circle" title="切换主题" aria-label="切换主题" onclick="modeSwitch()">
+        <svg class="octicon" width="16" height="16" aria-hidden="true"><path id="themeSwitch" fill-rule="evenodd"></path></svg>
+    </button>
 </div>
 </div>
     <div id="content">
-<div style="margin-bottom: 16px;">记录科研、技术与生活。</div>
-<nav class="SideNav border">
-<a class="SideNav-item d-flex flex-items-center flex-justify-between" href="post/3.html">
-    <div class="d-flex flex-items-center">
-        <svg class="SideNav-icon octicon" style="witdh:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <span class="listTitle">国内如何订阅 ChatGPT Plus？招商银行万事达卡 + Google Play 订阅教程</span>
-    </div>
-    <div class="listLabels">
-        
-        <span class="Label LabelName" style="background-color:#794D72"><object><a style="color:#fff" href="tag.html#人工智能">人工智能</a></object></span>
-        <span class="Label LabelTime" style="background-color:#24665d">2026-12-23</span>
-    </div>
-</a><a class="SideNav-item d-flex flex-items-center flex-justify-between" href="post/1.html">
-    <div class="d-flex flex-items-center">
-        <svg class="SideNav-icon octicon" style="witdh:16px;height:16px"><path class="svgTop0" d=""></path>
-        </svg>
-        <span class="listTitle">写在第一篇：把想明白的事记下来</span>
-    </div>
-    <div class="listLabels">
-        
-        <span class="Label LabelName" style="background-color:#226B60"><object><a style="color:#fff" href="tag.html#生活随笔">生活随笔</a></object></span>
-        <span class="Label LabelTime" style="background-color:#24665d">2026-12-23</span>
-    </div>
-</a>
+
+<div>记录科研、技术与生活。</div>
+
+<nav class="SideNav recent" aria-label="近期文章">
+    
+    <article class="home-entry">
+        <h2><a class="SideNav-item" href="post/3.html"><span class="listTitle">国内如何订阅 ChatGPT Plus？招商银行万事达卡 + Google Play 订阅教程</span></a></h2>
+        <div class="listLabels">
+            
+            <span class="Label"><a href="tag.html#%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD">人工智能</a></span>
+            
+            <time class="Label LabelTime" datetime="2026-12-23">2026-12-23</time>
+        </div>
+    </article>
+    
+    <article class="home-entry">
+        <h2><a class="SideNav-item" href="post/1.html"><span class="listTitle">写在第一篇：把想明白的事记下来</span></a></h2>
+        <div class="listLabels">
+            
+            <span class="Label"><a href="tag.html#%E7%94%9F%E6%B4%BB%E9%9A%8F%E7%AC%94">生活随笔</a></span>
+            
+            <time class="Label LabelTime" datetime="2026-12-23">2026-12-23</time>
+        </div>
+    </article>
+    
 </nav>
+
+<a href="archive.html" class="archive-link">查看全部文章 <span aria-hidden="true">→</span></a>
 </div>
     <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://duhaitao784-cmyk.github.io">Haitao's Blog</a></div>
 <div id="footer2">
@@ -157,24 +127,5 @@ function utterancesTheme(theme){
 if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
 console.log("\n %c Gmeek v2.22 https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 </script>
-
-<script>
-document.getElementById("pathSearch").setAttribute("d",IconList["search"]);
-document.getElementById("pathRSS").setAttribute("d",IconList["rss"]);
-iconTOP=document.getElementsByClassName("svgTop1");
-iconPost=document.getElementsByClassName("svgTop0");
-for(var i=0;i<iconTOP.length;i++){
-    iconTOP[i].setAttribute("d",IconList["upload"]);
-    iconTOP[i].parentNode.style.color="red";
-}
-for(var i=0;i<iconPost.length;i++){
-    iconPost[i].setAttribute("d",IconList["post"]);
-}
-
-
-
-document.getElementById("关于我").setAttribute("d",value=IconList["about"]);
-</script>
-
 
 </html>
