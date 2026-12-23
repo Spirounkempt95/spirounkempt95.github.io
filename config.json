@@ -19,6 +19,5 @@
   ],
   "commentLabelColor": "#24665d",
   "primerCSS": "<link href='https://cdnjs.cloudflare.com/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet'>",
-  "allHead": "<link rel=\"stylesheet\" href=\"/journal.css?v=1\">"
+  "allHead": "<link rel=\"stylesheet\" href=\"/journal.css?v=2\">"
 }
-
